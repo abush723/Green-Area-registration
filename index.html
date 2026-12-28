@@ -1,217 +1,244 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Green Area Registration</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Woreda 7 Green Area System</title>
   <style>
     :root {
+      --primary: #156534;
+      --primary-light: #1e8747;
+      --accent: #e8f5e9;
       --bg: #f3f7f4;
       --card: #ffffff;
-      --text: #1b2e23;
-      --muted: #52695b;
-      --accent: #2e7d32;
-      --accent-hover: #1b5e20;
-      --border: #cfe0d5;
-      --error: #b71c1c;
+      --text: #1c2b22;
+      --muted: #5c7063;
+      --border: #d5e2d9;
+      --warning: #d97706;
+      --info: #0284c7;
     }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
 
-    * {
-      box-sizing: border-box;
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(21, 101, 52, 0.15);
     }
+    .header h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.3px; }
+    .header p { margin: 4px 0 0; font-size: 0.85rem; opacity: 0.9; }
 
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 2rem 1rem;
-    }
-
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
+    /* Container & Cards */
+    .container { max-width: 720px; margin: 20px auto; padding: 0 14px; }
+    .card {
       background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      box-shadow: 0 8px 24px rgba(27, 46, 35, 0.06);
     }
+    .card h2 { margin-top: 0; font-size: 1.15rem; color: var(--primary); border-bottom: 2px solid var(--accent); padding-bottom: 8px; }
 
-    h1 {
-      margin: 0 0 0.35rem;
-      font-size: 1.6rem;
-    }
-
-    p.subtitle {
-      margin: 0 0 1.5rem;
-      color: var(--muted);
+    /* Form Elements */
+    label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 5px; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
       font-size: 0.95rem;
+      background: #fafdfb;
     }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); background: #fff; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      display: block;
-      font-size: 0.875rem;
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.95rem;
       font-weight: 600;
-      margin-bottom: 0.35rem;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
     }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 0.65rem 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font: inherit;
-      color: var(--text);
-      background: #fff;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: 2px solid rgba(46, 125, 50, 0.25);
-      border-color: var(--accent);
-    }
-
-    textarea {
-      min-height: 96px;
-      resize: vertical;
-    }
-
-    button {
-      margin-top: 1.25rem;
-      width: 100%;
-      padding: 0.8rem 1rem;
-      border: 0;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #fff;
-      font: inherit;
+    .btn:active { transform: scale(0.99); }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-gps { background: var(--info); color: white; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-approve { background: var(--primary-light); color: white; padding: 7px 12px; font-size: 0.82rem; width: auto; }
+    .btn-sm {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      width: auto;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 7px;
       font-weight: 600;
       cursor: pointer;
     }
+    .btn-sm-green { background: var(--accent); color: var(--primary); border-color: #bbf7d0; }
+    .btn-sm-blue { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .btn-logout { background: rgba(255,255,255,0.2); color: white; padding: 6px 12px; font-size: 0.8rem; width: auto; margin-top: 10px; }
 
-    button:hover {
-      background: var(--accent-hover);
+    /* Toolbar for Save, Print, Import */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .status {
-      margin-top: 1rem;
-      padding: 0.85rem 1rem;
-      border-radius: 8px;
-      display: none;
-      font-size: 0.92rem;
+    /* Navigation Tabs */
+    .tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab {
+      flex: 1;
+      min-width: 110px;
+      padding: 10px 8px;
+      text-align: center;
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      color: var(--muted);
     }
+    .tab.active { background: var(--primary); color: white; border-color: var(--primary); }
 
-    .status.success {
-      display: block;
-      background: #e8f5e9;
-      color: #1b5e20;
-      border: 1px solid #a5d6a7;
+    /* Links & Alerts */
+    .link-btn { background: none; border: none; color: var(--primary); font-size: 0.88rem; font-weight: 600; cursor: pointer; padding: 0; text-decoration: underline; }
+    .alert { padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; margin-bottom: 14px; display: none; font-weight: 500; }
+    .alert-success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+    /* Record Cards */
+    .record-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fcfefd;
     }
+    .record-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+    .badge { padding: 4px 9px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+    .badge-pending { background: #fef3c7; color: var(--warning); }
+    .badge-approved { background: #dcfce7; color: var(--primary); }
+    .record-meta { font-size: 0.85rem; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
+    .record-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-    .status.error {
-      display: block;
-      background: #ffebee;
-      color: var(--error);
-      border: 1px solid #ef9a9a;
+    /* Import Options Grid */
+    .import-box {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #f8fafc;
     }
+    .import-box h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--text); }
+    .import-box p { margin: 0 0 10px; font-size: 0.83rem; color: var(--muted); }
 
-    @media (max-width: 560px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
+    /* Map Preview Box */
+    .map-frame { width: 100%; height: 200px; border: 1px solid var(--border); border-radius: 9px; margin-bottom: 14px; display: none; }
+    .hidden { display: none !important; }
+
+    /* Print Styling */
+    .print-only { display: none; }
+    @media print {
+      body { background: white; padding: 0; color: black; }
+      .header { background: none !important; color: black !important; box-shadow: none; border-bottom: 2px solid black; padding: 10px 0; }
+      .tabs, .toolbar, .record-actions, .btn, .btn-logout, #authSection, #viewRegister, #viewImport, #viewOfficers { display: none !important; }
+      #viewRecords { display: block !important; box-shadow: none; border: none; padding: 0; }
+      .card { box-shadow: none; border: none; padding: 0; }
+      .record-item { border: 1px solid #999; page-break-inside: avoid; margin-bottom: 10px; }
+      .print-only { display: block; margin-top: 30px; }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <h1>Green Area Registration</h1>
-    <p class="subtitle">Submit details for a park, community garden, buffer zone, or reforestation site.</p>
 
-    <form id="registrationForm" novalidate>
-      <div class="grid">
-        <div class="full">
-          <label for="areaName">Green Area Name *</label>
-          <input id="areaName" name="areaName" type="text" required placeholder="e.g., Riverside Pocket Park" />
-        </div>
+  <div class="header">
+    <h1>Akaki Kality Sub-City — Woreda 7</h1>
+    <p>Cleaning & Beautification Office — Green Area Registration System</p>
+    <div id="userBar" class="hidden">
+      <span id="welcomeText" style="font-size: 0.85rem; display:block; margin-top:6px;"></span>
+      <button class="btn btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
 
-        <div>
-          <label for="category">Category *</label>
-          <select id="category" name="category" required>
-            <option value="">Select type</option>
-            <option value="park">Public Park</option>
-            <option value="garden">Community Garden</option>
-            <option value="reforestation">Tree Planting / Reforestation</option>
-            <option value="wetland">Wetland / Buffer Zone</option>
-          </select>
-        </div>
+  <div class="container">
 
-        <div>
-          <label for="areaSize">Estimated Area (hectares) *</label>
-          <input id="areaSize" name="areaSize" type="number" step="0.01" min="0.01" required placeholder="e.g., 1.25" />
-        </div>
-
-        <div class="full">
-          <label for="location">Location / Sub-city / Coordinates *</label>
-          <input id="location" name="location" type="text" required placeholder="e.g., Akaki Kality or 8.88, 38.79" />
-        </div>
-
-        <div>
-          <label for="contactName">Coordinator Name *</label>
-          <input id="contactName" name="contactName" type="text" required />
-        </div>
-
-        <div>
-          <label for="contactEmail">Contact Email *</label>
-          <input id="contactEmail" name="contactEmail" type="email" required placeholder="name@example.org" />
-        </div>
-
-        <div class="full">
-          <label for="notes">Species / Maintenance Notes</label>
-          <textarea id="notes" name="notes" placeholder="Native trees, irrigation access, fencing, or stewardship plan..."></textarea>
+    <!-- 1. LOGIN & FORGOT PASSWORD VIEW -->
+    <div id="authSection">
+      <div class="card" id="loginCard">
+        <h2>System Login</h2>
+        <div id="loginAlert" class="alert alert-error"></div>
+        <form id="loginForm">
+          <label>Username</label>
+          <input type="text" id="loginUser" placeholder="Enter username" required>
+          <label>Password</label>
+          <input type="password" id="loginPass" placeholder="Enter password" required>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <div style="text-align: right; margin-top: 12px;">
+          <button class="link-btn" onclick="toggleForgot(true)">Forgot Password?</button>
         </div>
       </div>
 
-      <button type="submit">Register Green Area</button>
-      <div id="statusMessage" class="status" role="status" aria-live="polite"></div>
-    </form>
-  </main>
+      <!-- Forgot Password Card -->
+      <div class="card hidden" id="forgotCard">
+        <h2>Reset Password</h2>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-top: 0;">Enter your username and your recovery PIN (Team Leader: <b>woreda7</b> / Officer: Ketena Number e.g. <b>01</b>).</p>
+        <div id="forgotAlert" class="alert"></div>
+        <form id="forgotForm">
+          <label>Username</label>
+          <input type="text" id="resetUser" placeholder="Your username" required>
+          <label>Recovery PIN</label>
+          <input type="text" id="resetPin" placeholder="Enter recovery PIN" required>
+          <label>New Password</label>
+          <input type="password" id="newPass" placeholder="Enter new password" required>
+          <button type="submit" class="btn btn-primary">Reset Password</button>
+        </form>
+        <div style="text-align: center; margin-top: 12px;">
+          <button class="link-btn" onclick="toggleForgot(false)">Back to Login</button>
+        </div>
+      </div>
+    </div>
 
-  <script>
-    const form = document.getElementById("registrationForm");
-    const statusEl = document.getElementById("statusMessage");
+    <!-- 2. MAIN APP DASHBOARD -->
+    <div id="appSection" class="hidden">
 
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
+      <!-- Navigation Tabs -->
+      <div class="tabs">
+        <div class="tab active" id="tabRegister" onclick="switchTab('register')">+ Register Area</div>
+        <div class="tab" id="tabRecords" onclick="switchTab('records')">All Ketena Records</div>
+        <div class="tab" id="tabImport" onclick="switchTab('import')">Import / Send</div>
+        <div class="tab hidden" id="tabOfficers" onclick="switchTab('officers')">Register Officer</div>
+      </div>
 
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        statusEl.className = "status error";
-        statusEl.textContent = "Please fill in all required fields before submitting.";
-        return;
-      }
+      <!-- TAB A: GREEN AREA REGISTRATION -->
+      <div id="viewRegister" class="card">
+        <h2>Register New Green Area</h2>
+        <div id="regAlert" class="alert alert-success"></div>
+        <form id="areaForm">
+          <label>Registering Officer (ቀጠና ባለሙያ)</label>
+          <input type="text" id="officerFullName" readonly style="background:#eef3f0; font-weight:600;">
 
-      const payload = Object.fromEntries(new FormData(form).entries());
-      // Replace this block with a fetch() POST to your backend API or form endpoint.
-      console.log("Green Area Registration Payload:", payload);
+          <label>Ketena (ቀጠና)</label>
+          <input type="text" id="areaKetena" placeholder="e.g., Ketena 03" required>
 
-      statusEl.className = "status success";
-      statusEl.textContent = `Registered "${payload.areaName}" (${payload.areaSize} ha). Ready to connect to a backend endpoint.`;
-      form.reset();
-    });
-  </script>
-</body>
-</html>0
+          <label>Green Area Name / Landmark</label>
+          <input type="text" id="areaName" placeholder="e.g., Akaki Beseka Roundabout Park" required>
+
+          <label>Area Size (m²)</label>
