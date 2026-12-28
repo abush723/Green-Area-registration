@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green Area Registration</title>
+  <style>
+    :root {
+      --bg: #f3f7f4;
+      --card: #ffffff;
+      --text: #1b2e23;
+      --muted: #52695b;
+      --accent: #2e7d32;
+      --accent-hover: #1b5e20;
+      --border: #cfe0d5;
+      --error: #b71c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 8px 24px rgba(27, 46, 35, 0.06);
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.6rem;
+    }
+
+    p.subtitle {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid rgba(46, 125, 50, 0.25);
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 1.25rem;
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+    }
+
+    .status {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      display: none;
+      font-size: 0.92rem;
+    }
+
+    .status.success {
+      display: block;
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: 1px solid #a5d6a7;
+    }
+
+    .status.error {
+      display: block;
+      background: #ffebee;
+      color: var(--error);
+      border: 1px solid #ef9a9a;
+    }
+
+    @media (max-width: 560px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Green Area Registration</h1>
+    <p class="subtitle">Submit details for a park, community garden, buffer zone, or reforestation site.</p>
+
+    <form id="registrationForm" novalidate>
+      <div class="grid">
+        <div class="full">
+          <label for="areaName">Green Area Name *</label>
+          <input id="areaName" name="areaName" type="text" required placeholder="e.g., Riverside Pocket Park" />
+        </div>
+
+        <div>
+          <label for="category">Category *</label>
+          <select id="category" name="category" required>
+            <option value="">Select type</option>
+            <option value="park">Public Park</option>
+            <option value="garden">Community Garden</option>
+            <option value="reforestation">Tree Planting / Reforestation</option>
+            <option value="wetland">Wetland / Buffer Zone</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="areaSize">Estimated Area (hectares) *</label>
+          <input id="areaSize" name="areaSize" type="number" step="0.01" min="0.01" required placeholder="e.g., 1.25" />
+        </div>
+
+        <div class="full">
+          <label for="location">Location / Sub-city / Coordinates *</label>
+          <input id="location" name="location" type="text" required placeholder="e.g., Akaki Kality or 8.88, 38.79" />
+        </div>
+
+        <div>
+          <label for="contactName">Coordinator Name *</label>
+          <input id="contactName" name="contactName" type="text" required />
+        </div>
+
+        <div>
+          <label for="contactEmail">Contact Email *</label>
+          <input id="contactEmail" name="contactEmail" type="email" required placeholder="name@example.org" />
+        </div>
+
+        <div class="full">
+          <label for="notes">Species / Maintenance Notes</label>
+          <textarea id="notes" name="notes" placeholder="Native trees, irrigation access, fencing, or stewardship plan..."></textarea>
+        </div>
+      </div>
+
+      <button type="submit">Register Green Area</button>
+      <div id="statusMessage" class="status" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("registrationForm");
+    const statusEl = document.getElementById("statusMessage");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        statusEl.className = "status error";
+        statusEl.textContent = "Please fill in all required fields before submitting.";
+        return;
+      }
+
+      const payload = Object.fromEntries(new FormData(form).entries());
+      // Replace this block with a fetch() POST to your backend API or form endpoint.
+      console.log("Green Area Registration Payload:", payload);
+
+      statusEl.className = "status success";
+      statusEl.textContent = `Registered "${payload.areaName}" (${payload.areaSize} ha). Ready to connect to a backend endpoint.`;
+      form.reset();
+    });
+  </script>
+</body>
+</html>0
