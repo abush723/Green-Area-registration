@@ -1689,3 +1689,55 @@ reader.readAsText(file);
         <div>
           <label>Change Password for Account</label>
 
+});
+}
+setTimeout(() => { map.invalidateSize(); }, 200);
+markersLayer.clearLayers();
+records.forEach(r => {
+const lat = parseFloat(r.lat), lng = parseFloat(r.lng);
+if (!isNaN(lat) && !isNaN(lng)) {
+L.marker([lat, lng]).addTo(markersLayer)
+.bindPopup(<b>${r.site}</b> (${r.ketena})<br>Type: ${r.type}<br>Area: ${r.area} m² | Planted: ${r.planted});
+}
+});
+}
+function populateUserDropdown() {
+const sel = document.getElementById("cfg-user");
+sel.innerHTML = Object.keys(users).map(u => <option value="${u}">${u} (${users[u].role})</option>).join("");
+}
+function updatePlan() {
+if (currentUser.role === "Officer") { alert("Only Admin or Team Leader can change the yearly plan."); return; }
+yearlyPlan = Number(document.getElementById("cfg-plan").value) || 0;
+localStorage.setItem("w7_plan", yearlyPlan);
+renderAll();
+alert("Yearly target plan updated.");
+}
+function updatePassword() {
+if (currentUser.role !== "Master Admin") { alert("Only Master Admin can reset user passwords."); return; }
+const u = document.getElementById("cfg-user").value;
+const np = document.getElementById("cfg-newpass").value.trim();
+if (!np) { alert("Enter a new password."); return; }
+users[u].pass = np;
+localStorage.setItem("w7_users", JSON.stringify(users));
+document.getElementById("cfg-newpass").value = "";
+alert("Password updated for " + u);
+}
+function exportCSV() {
+const headers = ["Date,Type,Ketena,Site,Area_m2,Planted,Survived,Lat,Lng,Officer,Status"];
+const rows = records.map(r => ${r.date},"${r.type}","${r.ketena}","${r.site}",${r.area},${r.planted},${r.survived},${r.lat},${r.lng},${r.officer},${r.status});
+const blob = new Blob([headers.concat(rows).join("\n")], { type: "text/csv" });
+const a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "Woreda7_Green_Registry.csv";
+a.click();
+}
+function toggleLang() {
+lang = lang === "en" ? "am" : "en";
+document.getElementById("lang-btn").textContent = lang === "en" ? "አማርኛ" : "English";
+document.getElementById("hdr-title").textContent = lang === "en" ? "Akaki Kality Sub-City Woreda 7" : "አቃቂ ቃሊቲ ክፍለ ከተማ ወረዳ 7";
+document.getElementById("hdr-sub").textContent = lang === "en" ? "Cleaning & Beautification Office — Green Area & Green Legacy Registry" : "የጽዳትና ውበት ጽ/ቤት — የአረንጓዴ ልማትና አረንጓዴ አሻራ መመዝገቢያ";
+document.getElementById("login-heading").textContent = lang === "en" ? "System Login" : "ወደ ሲስተም መግቢያ";
+document.getElementById("lbl-user").textContent = lang === "en" ? "Username" : "የተጠቃሚ ስም";
+document.getElementById("lbl-pass").textContent = lang === "en" ? "Password" : "የይለፍ ቃል";
+document.getElementById("btn-signin").textContent = lang === "en" ? "Sign In" : "ግባ";
+}
