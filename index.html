@@ -4,159 +4,209 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Woreda 7 Green Area & Green Legacy System</title>
-  <link rel="stylesheet" href="https://unpkg.com" />
-  <script src="https://unpkg.com"></script>
   <style>
-    :root { --primary: #145a32; --secondary: #1e8449; --bg: #f4f6f7; --card: #ffffff; }
-    body { font-family: Arial, sans-serif; margin: 0; background: var(--bg); color: #222; }
-    header { background: var(--primary); color: #fff; text-align: center; padding: 16px; }
-    .lang-btns button { border: none; padding: 6px 14px; border-radius: 20px; margin: 0 4px; cursor: pointer; font-weight: bold; }
-    .lang-btns button.active { background: #fff; color: var(--primary); }
-    .lang-btns button:not(.active) { background: rgba(255,255,255,0.2); color: #fff; }
-    .logo-circle { width: 80px; height: 80px; background: #fff; border-radius: 50%; margin: 12px auto 8px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-weight: bold; font-size: 12px; overflow: hidden; }
-    .container { max-width: 900px; margin: 16px auto; padding: 0 12px; }
-    .card { background: var(--card); border-radius: 10px; padding: 16px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-    h2, h3 { margin-top: 0; color: var(--primary); }
-    label { display: block; margin-top: 10px; font-weight: bold; font-size: 14px; }
-    input, select { width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
-    button.btn { background: var(--secondary); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; margin-top: 12px; cursor: pointer; font-weight: bold; width: 100%; }
-    button.btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-    .tabs button { flex: 1; padding: 10px; border: none; border-radius: 6px; background: #d5dbdb; cursor: pointer; font-weight: bold; }
-    .tabs button.active { background: var(--primary); color: #fff; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .stat-box { background: #eafaf1; border-left: 4px solid var(--secondary); padding: 12px; border-radius: 6px; }
-    #map { height: 260px; width: 100%; border-radius: 8px; margin-top: 10px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-    th { background: var(--primary); color: #fff; }
-    .hidden { display: none; }
-    @media print { .no-print { display: none; } }
+    :root {
+      --primary: #1b5e20;
+      --primary-light: #2e7d32;
+      --accent: #fbc02d;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --danger: #c62828;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    header small { display: block; opacity: 0.9; font-size: 0.8rem; }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    button {
+      background: var(--primary); color: #fff; border: none; padding: 8px 14px;
+      border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    button:hover { opacity: 0.92; }
+    button.secondary { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    button.accent { background: var(--accent); color: #111; }
+    button.danger { background: var(--danger); color: #fff; }
+    .container { max-width: 1200px; margin: 20px auto; padding: 0 16px; }
+    .card {
+      background: var(--card); border-radius: 10px; padding: 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08); margin-bottom: 18px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .stat-box {
+      background: #e8f5e9; border-left: 5px solid var(--primary);
+      padding: 14px; border-radius: 8px;
+    }
+    .stat-box h3 { margin: 0 0 6px; font-size: 0.85rem; color: var(--muted); }
+    .stat-box .val { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+    nav.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    nav.tabs button { background: #e5e7eb; color: var(--text); }
+    nav.tabs button.active { background: var(--primary); color: #fff; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 6px; font-size: 0.9rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+    th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; }
+    th { background: #f1f8e9; color: var(--primary); }
+    .hidden { display: none !important; }
+    .badge { padding: 3px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+    .badge.approved { background: #dcfce7; color: #166534; }
+    .badge.pending { background: #fef9c3; color: #854d0e; }
+    .map-box {
+      width: 100%; height: 280px; background: #e8f5e9; border: 2px dashed #81c784;
+      border-radius: 8px; position: relative; overflow: hidden;
+    }
+    .login-wrap { max-width: 400px; margin: 60px auto; }
+    @media print {
+      header, nav.tabs, .no-print { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="lang-btns">
-    <button id="btn-en" class="active" onclick="setLang('en')">English</button>
-    <button id="btn-am" onclick="setLang('am')">አማርኛ</button>
+  <div>
+    <h1 id="appTitle">Akaki Kality Sub-City Woreda 7</h1>
+    <small id="appSubtitle">Cleaning & Beautification Office — Green Area & Green Legacy Registry</small>
   </div>
-  <div class="logo-circle" id="logoDisplay">Woreda 7</div>
-  <h3 id="appTitle" style="color:#fff; margin:4px 0;">Akaki Kality Sub-City Woreda 7</h3>
-  <small id="appSub">Cleaning & Beautification Office — Green Area Registration</small>
+  <div class="header-actions no-print">
+    <button class="accent" onclick="toggleLang()" id="langBtn">አማርኛ</button>
+    <span id="userBadge" class="hidden" style="font-size:0.85rem;font-weight:600;"></span>
+    <button class="secondary hidden" id="logoutBtn" onclick="logout()">Logout</button>
+  </div>
 </header>
 
-<div class="container">
-  <!-- LOGIN VIEW -->
-  <div id="loginView" class="card">
-    <h2 id="loginHeading">System Login</h2>
-    <label id="lblRole">Role</label>
-    <select id="loginRole">
-      <option value="Officer">Field Officer / ባለሙያ</option>
-      <option value="Team Leader">Team Leader / ቡድን መሪ</option>
-    </select>
-    <label id="lblUser">Username</label>
-    <input type="text" id="loginUser" placeholder="e.g. admin" value="admin" />
-    <label id="lblPass">Password</label>
-    <input type="password" id="loginPass" placeholder="••••••" value="1234" />
-    <button class="btn" onclick="login()" id="btnLogin">Login</button>
+<div id="loginView" class="container login-wrap">
+  <div class="card">
+    <h2 style="margin-top:0;color:var(--primary);" data-i18n="loginTitle">System Login</h2>
+    <div style="margin-bottom:12px;">
+      <label data-i18n="username">Username</label>
+      <input type="text" id="loginUser" placeholder="admin / leader / officer" />
+    </div>
+    <div style="margin-bottom:14px;">
+      <label data-i18n="password">Password</label>
+      <input type="password" id="loginPass" placeholder="1234" />
+    </div>
+    <button style="width:100%;" onclick="login()" data-i18n="signIn">Sign In</button>
+    <p style="font-size:0.78rem;color:var(--muted);margin-top:12px;">
+      Default Accounts: <b>admin / 1234</b>, <b>leader / 1234</b>, <b>officer / 1234</b>
+    </p>
   </div>
+</div>
 
-  <!-- MAIN APP VIEW -->
-  <div id="appView" class="hidden">
-    <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center;">
-      <span><strong id="welcomeText">Logged in as:</strong> <span id="currentUserDisplay"></span></span>
-      <button onclick="logout()" style="background:#c0392b; color:#fff; border:none; padding:6px 12px; border-radius:6px; cursor:pointer;">Logout</button>
+<div id="mainView" class="container hidden">
+  <nav class="tabs no-print">
+    <button class="active" onclick="showTab('dashboard', this)" data-i18n="tabDash">Dashboard & Map</button>
+    <button onclick="showTab('register', this)" data-i18n="tabReg">Register Green Area</button>
+    <button onclick="showTab('records', this)" data-i18n="tabRec">Records & Approval</button>
+    <button onclick="showTab('plans', this)" data-i18n="tabPlan">Ketena & Plan (እቅድ)</button>
+    <button onclick="showTab('users', this)" id="usersTabBtn" data-i18n="tabUsers">Officers & Backup</button>
+  </nav>
+
+  <section id="tab-dashboard">
+    <div class="grid">
+      <div class="stat-box"><h3 data-i18n="statSites">Total Registered Sites</h3><div class="val" id="statSites">0</div></div>
+      <div class="stat-box"><h3 data-i18n="statArea">Total Area (m²)</h3><div class="val" id="statArea">0</div></div>
+      <div class="stat-box"><h3 data-i18n="statPlanted">Seedlings Planted</h3><div class="val" id="statPlanted">0</div></div>
+      <div class="stat-box"><h3 data-i18n="statSurvival">Avg Survival Rate</h3><div class="val" id="statSurvival">0%</div></div>
     </div>
 
-    <div class="tabs no-print">
-      <button class="active" onclick="showTab('tabRegister', this)" id="navReg">1. Register Planting</button>
-      <button onclick="showTab('tabDashboard', this)" id="navDash">2. Plan & Dashboard</button>
-      <button class="active" style="display:none"></button>
-      <button onclick="showTab('tabRecords', this)" id="navRec">3. Records & Approval</button>
+    <div class="grid" style="margin-top:16px;">
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--primary);" data-i18n="planProgress">Ketena Plan vs. Achievement</h3>
+        <svg id="chartSvg" width="100%" height="240"></svg>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;color:var(--primary);" data-i18n="plotMap">Registered Coordinates Plot</h3>
+        <div class="map-box" id="plotMap"></div>
+        <small style="color:var(--muted);" data-i18n="mapHint">Click any plotted pin to view site coordinates & Google Maps link.</small>
+      </div>
     </div>
+  </section>
 
-    <!-- TAB 1: REGISTRATION & GPS MAP -->
-    <div id="tabRegister" class="card">
-      <h2 id="regHeading">Green Area & Planting Registration</h2>
-      <div class="grid-2">
-        <div>
-          <label id="lblOfficer">Officer Name</label>
-          <input type="text" id="officerName" placeholder="Full Name" />
+  <section id="tab-register" class="hidden">
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--primary);" data-i18n="regFormTitle">New Green Area / Planting Registration</h3>
+      <form id="regForm" onsubmit="saveRecord(event)">
+        <div class="form-grid">
+          <div>
+            <label data-i18n="ketena">Ketena (ቀጠና)</label>
+            <select id="fKetena" required></select>
+          </div>
+          <div>
+            <label data-i18n="siteName">Site / Park Name</label>
+            <input type="text" id="fSite" required placeholder="e.g., Woreda 7 Riverside Park" />
+          </div>
+          <div>
+            <label data-i18n="areaSqm">Area Size (m²)</label>
+            <input type="number" id="fArea" required min="1" step="0.1" />
+          </div>
+          <div>
+            <label data-i18n="planTarget">Target Seedlings (እቅድ)</label>
+            <input type="number" id="fTarget" required min="0" value="100" />
+          </div>
+          <div>
+            <label data-i18n="plantedCount">Planted Seedlings</label>
+            <input type="number" id="fPlanted" required min="0" value="100" />
+          </div>
+          <div>
+            <label data-i18n="survivedCount">Survived Seedlings</label>
+            <input type="number" id="fSurvived" required min="0" value="90" />
+          </div>
+          <div>
+            <label data-i18n="lat">Latitude (X / Y)</label>
+            <input type="number" id="fLat" step="any" required placeholder="8.8950" />
+          </div>
+          <div>
+            <label data-i18n="lng">Longitude (X / Y)</label>
+            <input type="number" id="fLng" step="any" required placeholder="38.7890" />
+          </div>
+          <div>
+            <label data-i18n="regDate">Registration Date</label>
+            <input type="date" id="fDate" required />
+          </div>
         </div>
-        <div>
-          <label id="lblKetena">Ketena / ቀጠና</label>
-          <input type="text" id="ketena" placeholder="e.g. Ketena 01" />
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="secondary" onclick="captureGPS()" data-i18n="getGps">📍 Capture Current GPS</button>
+          <button type="submit" data-i18n="saveBtn">Save Registration</button>
         </div>
-      </div>
-
-      <div class="grid-2">
-        <div>
-          <label id="lblSite">Site / Park Name</label>
-          <input type="text" id="siteName" placeholder="Location name" />
-        </div>
-        <div>
-          <label id="lblArea">Green Area Size (m²)</label>
-          <input type="number" id="areaSize" placeholder="0" />
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div>
-          <label id="lblPlanted">Seedlings Planted</label>
-          <input type="number" id="plantedCount" placeholder="0" />
-        </div>
-        <div>
-          <label id="lblSurvived">Seedlings Survived</label>
-          <input type="number" id="survivedCount" placeholder="0" />
-        </div>
-      </div>
-
-      <label id="lblGps">GPS Coordinates (Tap map or use GPS button)</label>
-      <div class="grid-2">
-        <input type="text" id="latInput" placeholder="Latitude (Y)" value="8.8958" />
-        <input type="text" id="lngInput" placeholder="Longitude (X)" value="38.7892" />
-      </div>
-      <button type="button" class="btn btn-outline" onclick="getGPS()" id="btnGps">📍 Capture Current GPS Location</button>
-      <div id="map"></div>
-
-      <button class="btn" onclick="saveRecord()" id="btnSave">Save Record</button>
+      </form>
     </div>
+  </section>
 
-    <!-- TAB 2: YEARLY PLAN & DASHBOARD -->
-    <div id="tabDashboard" class="card hidden">
-      <h2 id="dashHeading">Woreda 7 Yearly Green Legacy Plan (እቅድ)</h2>
-      <label id="lblTarget">Set Yearly Seedling Target (እቅድ)</label>
-      <div class="grid-2">
-        <input type="number" id="yearlyTarget" value="50000" onchange="updateDashboard()" />
-        <button class="btn" style="margin-top:4px;" onclick="updateDashboard()" id="btnUpdatePlan">Update Target</button>
-      </div>
-
-      <div class="grid-2" style="margin-top:16px;">
-        <div class="stat-box"><strong id="stTarget">Yearly Plan:</strong><div id="valTarget">50,000</div></div>
-        <div class="stat-box"><strong id="stPlanted">Total Planted:</strong><div id="valPlanted">0</div></div>
-        <div class="stat-box"><strong id="stCompletion">Plan Completion:</strong><div id="valCompletion">0%</div></div>
-        <div class="stat-box"><strong id="stSurvival">Survival Rate:</strong><div id="valSurvival">0%</div></div>
-      </div>
-      <div class="stat-box" style="margin-top:10px;"><strong id="stArea">Total Green Area Registered:</strong> <span id="valArea">0</span> m²</div>
-    </div>
-
-    <!-- TAB 3: RECORDS, APPROVAL & EXPORT -->
-    <div id="tabRecords" class="card hidden">
-      <h2 id="recHeading">Registered Records & Team Leader Approval</h2>
-      <div class="grid-2 no-print">
-        <button class="btn btn-outline" onclick="exportCSV()">⬇ Export CSV</button>
-        <button class="btn btn-outline" onclick="window.print()">🖨 Print Report</button>
+  <section id="tab-records" class="hidden">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <h3 style="margin:0;color:var(--primary);" data-i18n="recordsTitle">Registered Green Areas</h3>
+        <div class="no-print" style="display:flex;gap:8px;">
+          <button class="secondary" onclick="exportCSV()">Export CSV</button>
+          <button class="secondary" onclick="window.print()" data-i18n="printBtn">🖨️ Print Report</button>
+        </div>
       </div>
       <div style="overflow-x:auto;">
         <table>
           <thead>
             <tr>
-              <th>Officer</th>
-              <th>Ketena / Site</th>
+              <th>Date</th>
+              <th>Ketena</th>
+              <th>Site Name</th>
               <th>Area (m²)</th>
-              <th>Planted / Survived</th>
-              <th>GPS (Y, X)</th>
+              <th>Planted / Plan</th>
+              <th>Survival %</th>
+              <th>GPS</th>
+              <th>Officer</th>
               <th>Status</th>
               <th class="no-print">Action</th>
             </tr>
@@ -165,33 +215,5 @@
         </table>
       </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<script>
-  let currentLang = 'en';
-  let currentRole = 'Officer';
-  let records = JSON.parse(localStorage.getItem('w7_records') || '[]');
-  let map, marker;
-
-  const dict = {
-    en: {
-      appTitle: "Akaki Kality Sub-City Woreda 7",
-      appSub: "Cleaning & Beautification Office — Green Area Registration",
-      loginHeading: "System Login", btnLogin: "Login",
-      navReg: "1. Register Planting", navDash: "2. Plan & Dashboard", navRec: "3. Records & Approval",
-      regHeading: "Green Area & Planting Registration",
-      lblOfficer: "Officer Name", lblKetena: "Ketena", lblSite: "Site / Park Name",
-      lblArea: "Green Area Size (m²)", lblPlanted: "Seedlings Planted", lblSurvived: "Seedlings Survived",
-      btnGps: "📍 Capture Current GPS Location", btnSave: "Save Record",
-      dashHeading: "Woreda 7 Yearly Green Legacy Plan", lblTarget: "Set Yearly Seedling Target",
-      recHeading: "Registered Records & Team Leader Approval"
-    },
-    am: {
-      appTitle: "አቃቂ ቃሊቲ ክፍለ ከተማ ወረዳ 7",
-      appSub: "የጽዳትና ውበት ጽ/ቤት — የአረንጓዴ ቦታዎች መመዝገቢያ",
-      loginHeading: "ወደ ሲስተሙ ይግቡ", btnLogin: "ግባ",
-      navReg: "1. ችግኝ መመዝገቢያ", navDash: "2. እቅድ እና ሪፖርት", navRec: "3. የተመዘገቡ መረጃዎች",
-      regHeading: "የአረንጓዴ ቦታ እና ችግኝ ተከላ መመዝገቢያ",
-      lblOfficer: "የባለሙያ ስም", lblKetena: "ቀጠና", lblSite: "የቦታው ስም",
-      lblArea: "የቦታው ስፋት (ካሬ ሜትር)", lblPlanted: "የተተከለ ችግኝ ብዛት", lblSurvived: "የጸደቀ ችግኝ ብዛት",
