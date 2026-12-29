@@ -1498,3 +1498,194 @@ alert('Backup restored!');
 reader.readAsText(file);
 }
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akaki Kality Sub-City Woreda 7 — Green Area & Green Legacy Registry</title>
+  <link rel="stylesheet" href="https://unpkg.com" />
+  <style>
+    :root { --primary: #1b5e20; --primary-dark: #0d3b12; --accent: #f9a825; --bg: #f4f6f5; --card: #ffffff; --text: #1f2937; --border: #d1d5db; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header { background: var(--primary); color: #fff; padding: 14px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    header p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.9; }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.95rem; }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #111; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+    .btn-danger { background: #b91c1c; color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
+    .container { max-width: 1100px; margin: 20px auto; padding: 0 14px; }
+    .card { background: var(--card); border-radius: 10px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 18px; }
+    .login-box { max-width: 420px; margin: 40px auto; }
+    label { display: block; font-weight: 600; margin: 12px 0 5px; font-size: 0.9rem; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .stat-card { background: #e8f5e9; border-left: 4px solid var(--primary); padding: 14px; border-radius: 8px; }
+    .stat-card h3 { margin: 0; font-size: 0.85rem; color: #374151; }
+    .stat-card .val { font-size: 1.4rem; font-weight: 700; color: var(--primary); margin-top: 4px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab { padding: 9px 14px; background: #e5e7eb; border-radius: 6px; cursor: pointer; font-weight: 600; border: none; }
+    .tab.active { background: var(--primary); color: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #f3f4f6; }
+    .table-wrap { overflow-x: auto; }
+    #map { height: 340px; border-radius: 8px; border: 1px solid var(--border); margin-top: 10px; }
+    .badge { padding: 3px 8px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-approved { background: #d1fae5; color: #065f46; }
+    .hidden { display: none !important; }
+    .error { color: #b91c1c; font-size: 0.9rem; margin-top: 8px; font-weight: 600; }
+    @media print {
+      header button, .tabs, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1 id="hdr-title">Akaki Kality Sub-City Woreda 7</h1>
+    <p id="hdr-sub">Cleaning & Beautification Office — Green Area & Green Legacy Registry</p>
+  </div>
+  <div style="display:flex; gap:8px; align-items:center;">
+    <button type="button" class="btn btn-accent btn-sm" onclick="toggleLang()" id="lang-btn">አማርኛ</button>
+    <button type="button" class="btn btn-danger btn-sm hidden" id="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- LOGIN VIEW -->
+  <div id="login-view" class="card login-box">
+    <h2 style="color:var(--primary); margin-top:0;" id="login-heading">System Login</h2>
+    <label id="lbl-user">Username</label>
+    <input type="text" id="login-user" value="admin" placeholder="admin / leader / officer1" />
+    <label id="lbl-pass">Password</label>
+    <input type="password" id="login-pass" value="1234" placeholder="1234" />
+    <button type="button" class="btn" style="width:100%; margin-top:16px;" onclick="handleLogin()" id="btn-signin">Sign In</button>
+    <div id="login-error" class="error"></div>
+    <p style="font-size:0.82rem; color:#4b5563; margin-top:14px;">
+      <strong>Accounts:</strong> <code>admin</code> / <code>1234</code>, <code>leader</code> / <code>1234</code>, <code>officer1</code>..<code>officer9</code> / <code>1234</code>
+    </p>
+  </div>
+
+  <!-- MAIN APP VIEW -->
+  <div id="app-view" class="hidden">
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <strong id="welcome-msg">Welcome</strong>
+        <span id="role-badge" class="badge badge-approved" style="margin-left:8px;"></span>
+      </div>
+      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="exportCSV()">Export CSV</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print Report</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="grid" style="margin-bottom:18px;">
+      <div class="stat-card"><h3 id="st-area-lbl">Total Green Area (m²)</h3><div class="val" id="st-area">0</div></div>
+      <div class="stat-card"><h3 id="st-plan-lbl">Yearly Target Plan (Seedlings)</h3><div class="val" id="st-plan">50,000</div></div>
+      <div class="stat-card"><h3 id="st-planted-lbl">Total Planted</h3><div class="val" id="st-planted">0</div></div>
+      <div class="stat-card"><h3 id="st-surv-lbl">Survival Rate (%)</h3><div class="val" id="st-surv">0%</div></div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs no-print">
+      <button type="button" class="tab active" onclick="showTab('tab-register', this)" id="t-reg">Register Site & Planting</button>
+      <button type="button" class="tab" onclick="showTab('tab-records', this)" id="t-rec">Records & Approval</button>
+      <button type="button" class="tab" onclick="showTab('tab-map', this)" id="t-map">Interactive Map</button>
+      <button type="button" class="tab" onclick="showTab('tab-admin', this)" id="t-adm">Plans & Accounts</button>
+    </div>
+
+    <!-- TAB 1: REGISTER -->
+    <div id="tab-register" class="card">
+      <h3 style="margin-top:0; color:var(--primary);" id="reg-title">New Green Area / Green Legacy Entry</h3>
+      <div class="grid">
+        <div>
+          <label>Entry Type</label>
+          <select id="f-type">
+            <option value="Green Area">Green Area Development</option>
+            <option value="Green Legacy">Green Legacy Planting</option>
+          </select>
+        </div>
+        <div>
+          <label>Ketena (ቀጠና)</label>
+          <select id="f-ketena">
+            <option>Ketena 01</option><option>Ketena 02</option><option>Ketena 03</option>
+            <option>Ketena 04</option><option>Ketena 05</option><option>Ketena 06</option>
+            <option>Ketena 07</option><option>Ketena 08</option><option>Ketena 09</option>
+          </select>
+        </div>
+        <div>
+          <label>Site / Corridor Name</label>
+          <input type="text" id="f-site" placeholder="e.g., Main Road Median" />
+        </div>
+        <div>
+          <label>Area Size (m²)</label>
+          <input type="number" id="f-area" value="0" min="0" />
+        </div>
+        <div>
+          <label>Seedlings Planted</label>
+          <input type="number" id="f-planted" value="0" min="0" />
+        </div>
+        <div>
+          <label>Surviving Seedlings</label>
+          <input type="number" id="f-survived" value="0" min="0" />
+        </div>
+        <div>
+          <label>Latitude (Y)</label>
+          <input type="text" id="f-lat" placeholder="8.8950" />
+        </div>
+        <div>
+          <label>Longitude (X)</label>
+          <input type="text" id="f-lng" placeholder="38.7890" />
+        </div>
+      </div>
+      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="captureGPS()">Get Current GPS Location</button>
+        <button type="button" class="btn" onclick="saveRecord()">Save Registration</button>
+      </div>
+      <p id="gps-status" style="font-size:0.85rem; color:#1b5e20; margin-top:8px;"></p>
+    </div>
+
+    <!-- TAB 2: RECORDS -->
+    <div id="tab-records" class="card hidden">
+      <h3 style="margin-top:0; color:var(--primary);">Registered Records</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th><th>Type</th><th>Ketena</th><th>Site</th><th>Area (m²)</th>
+              <th>Planted</th><th>Survived</th><th>Survival %</th><th>Officer</th><th>Status</th><th class="no-print">Action</th>
+            </tr>
+          </thead>
+          <tbody id="records-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: MAP -->
+    <div id="tab-map" class="card hidden">
+      <h3 style="margin-top:0; color:var(--primary);">Woreda 7 Spatial Map (Click map to pick X/Y coordinates)</h3>
+      <div id="map"></div>
+    </div>
+
+    <!-- TAB 4: ADMIN & PLANS -->
+    <div id="tab-admin" class="card hidden">
+      <h3 style="margin-top:0; color:var(--primary);">Yearly Target Plan & User Passwords</h3>
+      <div class="grid">
+        <div>
+          <label>Yearly Seedling Target Plan (እቅድ)</label>
+          <input type="number" id="cfg-plan" value="50000" />
+          <button type="button" class="btn btn-sm" style="margin-top:8px;" onclick="updatePlan()">Update Plan</button>
+        </div>
+        <div>
+          <label>Change Password for Account</label>
+
